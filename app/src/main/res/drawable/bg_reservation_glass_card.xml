@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outer soft gradient border -->
+    <item>
+        <shape>
+            <gradient
+                android:startColor="#81C784"
+                android:centerColor="#66BB6A"
+                android:endColor="#42A5F5"
+                android:angle="225" />
+            <corners android:radius="18dp" />
+        </shape>
+    </item>
+
+    <!-- Inner glass-style layer -->
+    <item android:left="2dp" android:top="2dp" android:right="2dp" android:bottom="2dp">
+        <shape>
+            <solid android:color="#F9FFF9" />
+            <corners android:radius="16dp" />
+            <stroke android:width="0.5dp" android:color="#C8E6C9" />
+        </shape>
+    </item>
+</layer-list>

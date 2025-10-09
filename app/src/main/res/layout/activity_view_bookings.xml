@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ===========================================================
+ ✅ activity_view_bookings.xml — FINAL UPDATED VERSION (2025)
+ ===========================================================
+ PURPOSE:
+   • Root layout for the “View Bookings” screen.
+   • Displays a scrollable list of all active (Pending/Approved) bookings.
+   • Each card is dynamically inflated from item_reservation.xml.
+   • Includes a top title bar and progress/loading section.
+ =========================================================== -->
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F8F9FA"
+    android:padding="12dp"
+    tools:context=".ViewBookingsActivity">
+
+    <!-- ===========================================================
+         🔹 Header / Title Section
+         =========================================================== -->
+    <TextView
+        android:id="@+id/tvHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="My Active Bookings"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:textColor="#212529"
+        android:padding="8dp"
+        android:background="#E9ECEF"
+        android:layout_marginBottom="8dp"
+        android:elevation="2dp" />
+
+    <!-- ===========================================================
+         🔹 Scrollable Booking Cards Container
+         =========================================================== -->
+    <ScrollView
+        android:id="@+id/scrollContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/containerBookings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingBottom="20dp" />
+    </ScrollView>
+
+    <!-- ===========================================================
+         🔹 Progress Indicator (Shown while fetching data)
+         =========================================================== -->
+    <LinearLayout
+        android:id="@+id/progressLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:padding="12dp"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:indeterminate="true" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Loading your bookings..."
+            android:textSize="14sp"
+            android:paddingStart="12dp"
+            android:textColor="#495057" />
+    </LinearLayout>
+
+    <!-- ===========================================================
+         🔹 Bottom Hint (Optional)
+         =========================================================== -->
+    <TextView
+        android:id="@+id/tvHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tip: Tap a booking to modify or cancel it (if 12+ hours remain)."
+        android:textSize="13sp"
+        android:gravity="center"
+        android:textColor="#6C757D"
+        android:padding="6dp"
+        android:layout_marginTop="4dp" />
+
+</LinearLayout>
+

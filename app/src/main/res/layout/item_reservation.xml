@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ===========================================================
+ ✅ item_reservation.xml — FINAL ECO-FRIENDLY + ADAPTER-COMPATIBLE VERSION (2025)
+ ===========================================================
+ PURPOSE:
+   • Reusable layout for each Reservation card.
+   • Fully compatible with ReservationsAdapter.java.
+   • Includes all IDs used in adapter:
+        → reservationCard
+        → txtStation, txtDate, txtTime, txtStatus, txtQr
+   • Modern green/blue EV theme (eco-friendly).
+ =========================================================== -->
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/reservationCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_margin="10dp"
+    android:padding="16dp"
+    android:background="@drawable/rounded_card_light"
+    android:elevation="3dp">
+
+    <!-- ===========================================================
+         🔹 Station Name
+         =========================================================== -->
+    <TextView
+        android:id="@+id/txtStation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📍 Charging Station"
+        android:textColor="#2E7D32"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:fontFamily="sans-serif-medium"
+        android:layout_marginBottom="4dp" />
+
+    <!-- ===========================================================
+         🔹 Date + Time Row
+         =========================================================== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="start"
+        android:layout_marginBottom="4dp">
+
+        <TextView
+            android:id="@+id/txtDate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="📅 2025-10-08"
+            android:textColor="#1B5E20"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/txtTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="⏰ 14:30"
+            android:textColor="#1B5E20"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- ===========================================================
+         🔹 Status Label
+         =========================================================== -->
+    <TextView
+        android:id="@+id/txtStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🟢 Status: Pending"
+        android:textColor="#00695C"
+        android:textSize="14sp"
+        android:layout_marginBottom="4dp" />
+
+    <!-- ===========================================================
+         🔹 QR Code Text
+         =========================================================== -->
+    <TextView
+        android:id="@+id/txtQr"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🔗 QR: Not available"
+        android:textColor="#37474F"
+        android:textSize="13sp"
+        android:layout_marginBottom="12dp"
+        android:ellipsize="end"
+        android:maxLines="1" />
+
+    <!-- ===========================================================
+         🔹 Action Buttons (Modify / Cancel / Delete)
+         =========================================================== -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <!-- ✏️ Modify -->
+        <Button
+            android:id="@+id/btnModify"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="✏️ Modify"
+            android:textAllCaps="false"
+            android:textSize="15sp"
+            android:textColor="@android:color/white"
+            android:fontFamily="sans-serif-medium"
+            android:background="@drawable/rounded_button_green"
+            android:layout_marginEnd="6dp" />
+
+        <!-- 🚫 Cancel -->
+        <Button
+            android:id="@+id/btnCancel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="🚫 Cancel"
+            android:textAllCaps="false"
+            android:textSize="15sp"
+            android:textColor="@android:color/white"
+            android:fontFamily="sans-serif-medium"
+            android:background="@drawable/rounded_button_blue"
+            android:layout_marginEnd="6dp" />
+
+        <!-- 🗑 Delete -->
+        <Button
+            android:id="@+id/btnDelete"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="🗑 Delete"
+            android:textAllCaps="false"
+            android:textSize="15sp"
+            android:textColor="@android:color/white"
+            android:fontFamily="sans-serif-medium"
+            android:background="@drawable/rounded_button_red" />
+    </LinearLayout>
+
+</LinearLayout>
+

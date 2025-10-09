@@ -1,0 +1,18 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 🌟 Default Material3 Theme for most of the app -->
+    <style name="Theme.EVChargingApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize Material3 colors -->
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorSecondary">@color/teal_200</item>
+    </style>
+
+    <!-- 🌟 AppCompat Fallback for legacy activities -->
+    <style name="Theme.EVChargingApp.AppCompat" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/purple_500</item>
+        <item name="colorPrimaryDark">@color/purple_700</item>
+        <item name="colorAccent">@color/teal_200</item>
+    </style>
+
+</resources>

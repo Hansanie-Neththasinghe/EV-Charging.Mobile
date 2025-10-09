@@ -1,0 +1,137 @@
+// ===============================================================
+// ✅ EVChargingApp — Final Gradle Configuration (2025 Edition)
+// ===============================================================
+// PURPOSE:
+//   • Ensures compatibility with Android 34 SDK and Java 17
+//   • Provides stable Retrofit, Gson, ZXing, and Google Maps integration
+//   • Supports both XML-based and optional Jetpack Compose UIs
+//   • Includes full Location & Maps SDK for DashboardActivity.java
+// ===============================================================
+
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.example.evchargingapp'
+    compileSdk 34   // ✅ Target latest stable Android API
+
+    defaultConfig {
+        applicationId "com.example.evchargingapp"
+        minSdk 25
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // ✅ Allow vector drawable backward compatibility
+        vectorDrawables {
+            useSupportLibrary true
+        }
+    }
+
+    buildTypes {
+        release {
+            // ✅ Keep debugging simple during integration & testing
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    // ===========================================================
+    // ✅ Java & Kotlin Compatibility (Java 17)
+    // ===========================================================
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    // ===========================================================
+    // ✅ Optional Jetpack Compose UI Support (Future-ready)
+    // ===========================================================
+    buildFeatures {
+        compose true
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.5.8'
+    }
+
+    // ===========================================================
+    // ✅ Packaging tweaks — prevent META-INF conflicts
+    // ===========================================================
+    packagingOptions {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+    }
+}
+
+dependencies {
+    // ===============================================================
+    // ✅ CORE ANDROIDX COMPONENTS (Base Framework Libraries)
+    // ===============================================================
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.fragment:fragment:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'com.google.android.material:material:1.11.0'
+
+    // ===============================================================
+    // ✅ LIFECYCLE / VIEWMODEL / ACTIVITY KTX
+    // ===============================================================
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.0'
+    implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.8.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.0'
+    implementation 'androidx.activity:activity-ktx:1.9.0'
+
+    // ===============================================================
+    // ✅ RETROFIT + OKHTTP (Backend REST API Integration)
+    // ===============================================================
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'            // REST client
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'      // JSON serializer
+    implementation 'com.squareup.okhttp3:okhttp:4.11.0'               // HTTP transport
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.11.0'  // Debug network logs
+
+    // ===============================================================
+    // ✅ GOOGLE MAPS & LOCATION SERVICES (For DashboardActivity.java)
+    // ===============================================================
+    implementation 'com.google.android.gms:play-services-maps:18.2.0'       // Maps SDK
+    implementation 'com.google.android.gms:play-services-location:21.0.1'   // Location SDK
+
+    // ===============================================================
+    // ✅ ZXing QR Scanner / Generator (Operator + Owner QR modules)
+    // ===============================================================
+    implementation 'com.google.zxing:core:3.5.1'
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+
+    // ===============================================================
+    // ✅ (Optional) JETPACK COMPOSE UI LIBRARIES
+    // ===============================================================
+    implementation platform('androidx.compose:compose-bom:2024.05.00')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-graphics'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.material3:material3'
+
+    // ===============================================================
+    // ✅ TESTING DEPENDENCIES
+    // ===============================================================
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+
+    // ✅ Compose UI Testing (only if Compose used)
+    androidTestImplementation platform('androidx.compose:compose-bom:2024.05.00')
+    androidTestImplementation 'androidx.compose.ui:ui-test-junit4'
+
+    // ✅ Debug tools for UI preview & testing
+    debugImplementation 'androidx.compose.ui:ui-tooling'
+    debugImplementation 'androidx.compose.ui:ui-test-manifest'
+}

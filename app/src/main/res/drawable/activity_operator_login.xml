@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================
+ ✅ activity_operator_login.xml — Operator Login Screen (2025)
+===============================================================
+ PURPOSE:
+   • Allows Station Operators to log in via unified endpoint:
+       → POST /api/Auth/login
+   • Sends { "email": "...", "password": "..." }
+   • UI built for clarity, responsiveness, and accessibility.
+=============================================================== -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="32dp"
+    android:background="#F5F9F6"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- ============================================================
+         🔹 App Logo
+    ============================================================ -->
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:src="@mipmap/ic_launcher_round"
+        android:layout_marginBottom="25dp"
+        android:contentDescription="App Logo" />
+
+    <!-- ============================================================
+         🔹 Title Text
+    ============================================================ -->
+    <TextView
+        android:id="@+id/txtTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Station Operator Login"
+        android:textColor="#1B5E20"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="30dp" />
+
+    <!-- ============================================================
+         🔹 Email Input Field
+         (Matches backend field: "email")
+    ============================================================ -->
+    <EditText
+        android:id="@+id/edtUsername"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Email Address"
+        android:inputType="textEmailAddress"
+        android:drawableStart="@android:drawable/ic_dialog_email"
+        android:drawablePadding="10dp"
+        android:background="@android:drawable/edit_text"
+        android:padding="12dp"
+        android:textSize="16sp"
+        android:layout_marginBottom="20dp" />
+
+    <!-- ============================================================
+         🔹 Password Input Field
+         (Matches backend field: "password")
+    ============================================================ -->
+    <EditText
+        android:id="@+id/edtPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter Password"
+        android:inputType="textPassword"
+        android:drawableStart="@android:drawable/ic_lock_lock"
+        android:drawablePadding="10dp"
+        android:background="@android:drawable/edit_text"
+        android:padding="12dp"
+        android:textSize="16sp"
+        android:layout_marginBottom="30dp" />
+
+    <!-- ============================================================
+         🔹 Login Button
+         Triggers API call → /api/Auth/login
+    ============================================================ -->
+    <Button
+        android:id="@+id/btnLogin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🔑 Log In"
+        android:background="@drawable/rounded_button_blue"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:textSize="18sp"
+        android:paddingVertical="12dp"
+        android:layout_marginBottom="25dp" />
+
+    <!-- ============================================================
+         🔹 Footer Info
+         Optional: Show instructions or version label
+    ============================================================ -->
+    <TextView
+        android:id="@+id/txtFooter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="For authorized Station Operators only."
+        android:textSize="13sp"
+        android:textColor="#777777"
+        android:layout_marginTop="10dp"
+        android:textAlignment="center" />
+
+</LinearLayout>
+
+
+

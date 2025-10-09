@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================
+ ✅ activity_dashboard.xml — EV Owner Dashboard (2025)
+===============================================================
+ PURPOSE:
+   • Displays key reservation stats
+   • Shows nearby charging stations on map
+   • Provides access to Profile, Booking, and History
+   • Removed Register button (owners are pre-registered)
+=============================================================== -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F5F9F6">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="⚡ EV Owner Dashboard ⚡"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#2E7D32"
+                android:layout_marginBottom="20dp" />
+
+            <!-- 🔶 Pending Reservations -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_card_orange"
+                android:padding="20dp"
+                android:elevation="8dp"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:id="@+id/txtPending"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pending Reservations: 0"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white" />
+            </LinearLayout>
+
+            <!-- 🔷 Approved Reservations -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_card_blue"
+                android:padding="20dp"
+                android:elevation="8dp"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:id="@+id/txtApproved"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Approved Reservations: 0"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white" />
+            </LinearLayout>
+
+            <!-- ✅ Navigation Buttons -->
+            <Button
+                android:id="@+id/btnProfile"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="My Profile"
+                android:background="@drawable/rounded_button_green"
+                android:textColor="@android:color/white"
+                android:layout_marginTop="10dp" />
+
+            <Button
+                android:id="@+id/btnReservation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Make a Reservation"
+                android:background="@drawable/rounded_button_green"
+                android:textColor="@android:color/white"
+                android:layout_marginTop="10dp" />
+
+            <Button
+                android:id="@+id/btnBookings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="View Upcoming Bookings"
+                android:background="@drawable/rounded_button_green"
+                android:textColor="@android:color/white"
+                android:layout_marginTop="10dp" />
+
+            <Button
+                android:id="@+id/btnHistory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="View Past History"
+                android:background="@drawable/rounded_button_green"
+                android:textColor="@android:color/white"
+                android:layout_marginTop="10dp" />
+
+            <Button
+                android:id="@+id/btnLogout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Logout"
+                android:background="@drawable/rounded_button_red"
+                android:textColor="@android:color/white"
+                android:layout_marginTop="20dp" />
+
+            <!-- 🔹 Map Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nearby Charging Stations"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#2E7D32"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp" />
+
+            <FrameLayout
+                android:id="@+id/map_container"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:layout_marginBottom="20dp">
+
+                <fragment
+                    android:id="@+id/map"
+                    android:name="com.google.android.gms.maps.SupportMapFragment"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/rounded_map_frame" />
+            </FrameLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
+

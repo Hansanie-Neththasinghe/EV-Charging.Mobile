@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ===========================================================
+ ✅ activity_view_history.xml — FINAL UPDATED VERSION (2025)
+ ===========================================================
+ PURPOSE:
+   • Layout for “View History” screen (completed reservations).
+   • Dynamically displays all COMPLETED bookings retrieved by
+     ViewHistoryActivity.java.
+   • Uses a scrollable container with a top title, optional loader,
+     and dynamic reservation cards.
+ =========================================================== -->
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F8F9FA"
+    android:padding="12dp"
+    tools:context=".ViewHistoryActivity">
+
+    <!-- ===========================================================
+         🔹 Header / Title Bar
+         =========================================================== -->
+    <TextView
+        android:id="@+id/txtHistoryTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="📖 My Completed Reservations"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#212529"
+        android:gravity="center"
+        android:padding="10dp"
+        android:background="#E9ECEF"
+        android:elevation="2dp"
+        android:layout_marginBottom="8dp" />
+
+    <!-- ===========================================================
+         🔹 Progress Layout (shown while fetching data)
+         =========================================================== -->
+    <LinearLayout
+        android:id="@+id/progressLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="10dp"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:indeterminate="true" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Loading your completed reservations..."
+            android:textSize="14sp"
+            android:paddingStart="10dp"
+            android:textColor="#495057" />
+    </LinearLayout>
+
+    <!-- ===========================================================
+         🔹 Scrollable Container for Reservation Cards
+         =========================================================== -->
+    <ScrollView
+        android:id="@+id/scrollHistory"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/containerHistory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingBottom="20dp" />
+    </ScrollView>
+
+    <!-- ===========================================================
+         🔹 Footer Hint / Instruction
+         =========================================================== -->
+    <TextView
+        android:id="@+id/tvHistoryHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tip: View all completed bookings here, even when offline."
+        android:textSize="13sp"
+        android:textColor="#6C757D"
+        android:gravity="center"
+        android:padding="6dp"
+        android:layout_marginTop="4dp" />
+
+</LinearLayout>
+
+

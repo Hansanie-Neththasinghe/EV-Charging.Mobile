@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================
+ ✅ activity_role_select.xml — Role Selection Screen (2025)
+===============================================================
+ PURPOSE:
+   • Entry screen for EV Charging App.
+   • Allows the user to choose between:
+       🚗 EV Owner → Login/Register
+       ⚙️ Station Operator → Login only
+   • Simple, responsive layout with clear visual hierarchy.
+=============================================================== -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/layoutRoleSelect"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:background="#F5F9F6"
+    android:padding="32dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- ============================================================
+         🔹 App Logo
+         Displays your launcher icon or brand logo.
+    ============================================================ -->
+    <ImageView
+        android:id="@+id/appLogo"
+        android:layout_width="130dp"
+        android:layout_height="130dp"
+        android:src="@mipmap/ic_launcher_round"
+        android:layout_marginBottom="35dp"
+        android:contentDescription="App Logo" />
+
+    <!-- ============================================================
+         🔹 Heading Text
+         Informs the user to select a role before logging in.
+    ============================================================ -->
+    <TextView
+        android:id="@+id/txtRoleHeading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select Your Role"
+        android:textColor="#1B5E20"
+        android:textStyle="bold"
+        android:textSize="22sp"
+        android:layout_marginBottom="45dp" />
+
+    <!-- ============================================================
+         🔹 EV Owner Button
+         Opens EV Owner Login / Register screen.
+         Uses green gradient button for distinction.
+    ============================================================ -->
+    <Button
+        android:id="@+id/btnOwner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🚗  EV Owner"
+        android:background="@drawable/rounded_button_green"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:layout_marginBottom="24dp"
+        android:paddingVertical="12dp"
+        android:textSize="18sp" />
+
+    <!-- ============================================================
+         🔹 Station Operator Button
+         Opens Station Operator Login screen.
+         Uses blue gradient button for distinction.
+    ============================================================ -->
+    <Button
+        android:id="@+id/btnOperator"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="⚙️  Station Operator"
+        android:background="@drawable/rounded_button_blue"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        android:paddingVertical="12dp"
+        android:textSize="18sp" />
+
+    <!-- ============================================================
+         🔹 Footer Text (optional)
+         Can be used for version or developer info.
+    ============================================================ -->
+    <TextView
+        android:id="@+id/txtFooter"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="© 2025 EV Charging App"
+        android:textSize="12sp"
+        android:textColor="#777777"
+        android:layout_marginTop="40dp" />
+</LinearLayout>
+
